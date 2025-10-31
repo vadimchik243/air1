@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <title>NebulaDrop — аирдроп NBL</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header class="topbar">
+      <div class="brand" data-route="home">
+        <img src="logo.svg" alt="NebulaDrop logo" class="brand-logo" />
+        <div class="brand-meta">
+          <span class="brand-name">NebulaDrop</span>
+          <span class="brand-caption">Airdrop for NBL explorers</span>
+        </div>
+      </div>
+      <nav class="main-nav">
+        <button class="nav-link" data-route="home">Главная</button>
+        <button class="nav-link" data-route="airdrop">Миссии</button>
+        <button class="nav-link" data-route="list">Актуальные</button>
+        <button class="nav-link" data-route="guide">Гайд</button>
+        <button class="nav-link" data-route="token">Токеномика</button>
+        <button class="nav-link" data-route="faq">FAQ</button>
+        <button class="nav-link" data-route="dashboard">Панель</button>
+      </nav>
+      <div class="topbar-actions">
+        <button id="connectBtn" class="btn primary">Подключить кошелёк</button>
+      </div>
+    </header>
+
+    <main id="view-root">
+      <!-- Главная без "статуса аирдропа" -->
+      <section id="view-home" class="view active">
+        <div class="hero hero--no-card">
+          <div class="hero-content">
+            <h1>Аирдроп <span class="accent">Nebula (NBL)</span></h1>
+            <p class="subtitle">
+              Подключи EVM-кошелёк, выполняй миссии и попади в выборку на распределение. Безопасно: мы не просим seed и приватные ключи.
+            </p>
+            <div class="hero-actions">
+              <button class="btn cta" data-route="airdrop">Перейти к миссиям</button>
+              <button class="btn ghost" data-route="list">Смотреть другие дропы</button>
+            </div>
+            <div class="hero-meta">
+              <div class="pill">Дедлайн: 31 янв 2026</div>
+              <div class="pill pill-soft">Сеть: EVM (демо)</div>
+              <div class="pill pill-green" id="pointsPill">Ваши баллы: 0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Миссии -->
+      <section id="view-airdrop" class="view">
+        <h2>Миссии аирдропа</h2>
+        <p class="muted">Соцсети + on-chain + подтверждение. Всё как на реальных дропах.</p>
+        <div class="tasks-grid" id="tasksGrid">
+          <article class="task-card">
+            <h3>1. Подключи кошелёк</h3>
+            <p>MetaMask, Rabby или любой EVM.</p>
+            <button class="btn small" id="connectBtn2">Подключить</button>
+          </article>
+          <article class="task-card task-card--pulse">
+            <h3>2. Социальные задания</h3>
+            <ul class="task-list">
+              <li><label><input type="checkbox" data-points="40"> Подписка на X/Twitter</label></li>
+              <li><label><input type="checkbox" data-points="40"> Discord</label></li>
+              <li><label><input type="checkbox" data-points="25"> Репост анонса</label></li>
+            </ul>
+          </article>
+          <article class="task-card">
+            <h3>3. On-chain активность</h3>
+            <p>Сделай действие в демо dApp и получи +100.</p>
+            <label><input type="checkbox" data-points="100"> dApp протестирован</label>
+          </article>
+          <article class="task-card">
+            <h3>4. Подтверди участие</h3>
+            <p>Подпишешь сообщение — мы тебя отметим (демо).</p>
+            <button class="btn secondary" id="claimBtn" disabled>Отправить заявку</button>
+          </article>
+        </div>
+        <p id="status" class="status-line warning">Кошелёк не подключен</p>
+      </section>
+
+      <!-- Актуальные -->
+      <section id="view-list" class="view">
+        <h2>Актуальные и ожидаемые аирдропы</h2>
+        <div class="airdrop-table">
+          <div class="airdrop-row head">
+            <div>Проект</div><div>Сеть</div><div>Тип</div><div>Сложность</div><div>Дедлайн</div>
+          </div>
+          <div class="airdrop-row">
+            <div><strong>Meteora</strong></div><div>Solana</div><div>Liquidity / retro</div><div>средняя</div><div>окт–ноя 2025</div>
+          </div>
+          <div class="airdrop-row">
+            <div><strong>Monad</strong></div><div>Own L1</div><div>Testnet → retro</div><div>средняя</div><div>без даты</div>
+          </div>
+          <div class="airdrop-row">
+            <div><strong>Linea</strong></div><div>Ethereum L2</div><div>Activity</div><div>простая</div><div>ожидается</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Гайд -->
+      <section id="view-guide" class="view">
+        <h2>Гайд по участию</h2>
+        <ol class="guide-steps">
+          <li>Используй отдельный кошелёк.</li>
+          <li>Проверяй домен и соцсети проекта.</li>
+          <li>Храни tx-хэши — это важно для ретро.</li>
+          <li>Не давай seed / приватный ключ.</li>
+        </ol>
+      </section>
+
+      <!-- Токеномика -->
+      <section id="view-token" class="view">
+        <h2>Токеномика NBL</h2>
+        <div class="token-grid">
+          <div class="token-box"><h3>Общее предложение</h3><p class="token-value">1 000 000 000 NBL</p></div>
+          <div class="token-box"><h3>Аирдроп</h3><p class="token-value accent">10% (100 000 000)</p></div>
+          <div class="token-box"><h3>Эко‑фонд</h3><p class="token-value">35%</p></div>
+          <div class="token-box"><h3>Ликвидность</h3><p class="token-value">20%</p></div>
+          <div class="token-box"><h3>Команда</h3><p class="token-value">15%</p></div>
+          <div class="token-box"><h3>Партнёры</h3><p class="token-value">20%</p></div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section id="view-faq" class="view">
+        <h2>FAQ</h2>
+        <div class="faq-list">
+          <details open><summary>Это настоящий дроп?</summary><p>Нет, это демо‑сайт под твой дизайн.</p></details>
+          <details><summary>Можно подключить бэкенд?</summary><p>Да, в app.js есть переменная API_BASE.</p></details>
+        </div>
+      </section>
+
+      <!-- Панель -->
+      <section id="view-dashboard" class="view">
+        <h2>Панель участника</h2>
+        <div class="dash-grid">
+          <div class="dash-card">
+            <h3>Ваш адрес</h3>
+            <p id="userAddress">— не подключен —</p>
+            <button class="btn small" id="reconnectBtn">Подключить</button>
+          </div>
+          <div class="dash-card">
+            <h3>Ваши баллы</h3>
+            <p class="big" id="pointsDash">0</p>
+          </div>
+          <div class="dash-card" id="claimStatus">
+            <h3>Статус заявки</h3>
+            <p>Не отправлена</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 NebulaDrop. Демо‑сайт аирдропа.</p>
+    </footer>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.1/dist/ethers.umd.min.js" crossorigin="anonymous"></script>
+  <script src="app.js"></script>
+</body>
+</html>
